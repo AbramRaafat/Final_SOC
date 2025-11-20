@@ -1,0 +1,36 @@
+# API + UI
+fastapi
+uvicorn[standard]
+pydantic>=2,<3
+gradio
+requests
+
+# LangChain ecosystem
+langchain
+langchain-community
+langchain-huggingface==0.3.1
+langchain-google-genai==2.0.10
+
+# Google Generative AI (Gemini) stack
+google-generativeai==0.8.5
+google-ai-generativelanguage==0.6.15
+
+# Alternative LLM providers (no-card-friendly for dev)
+groq
+huggingface_hub
+
+# RAG and embeddings
+sentence-transformers==5.1.1
+transformers==4.56.2
+torch==2.8.0
+faiss-cpu
+tqdm
+
+# Data wrangling used in notebooks / pipelines
+pandas
+scikit-learn
+scipy
+
+# Tests
+pytest
+

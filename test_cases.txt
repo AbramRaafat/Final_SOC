@@ -1,0 +1,23 @@
+Ask:
+
+“What immediate triage steps and mitigations apply if multiple hosts run PowerShell with Base64‑encoded commands that download from a paste site and set persistence via Run keys?”
+
+“Office spawns cmd.exe then powershell.exe, contacts an external IP, and drops a DLL in ProgramData; outline likely ATT&CK techniques and containment priorities.”
+
+“Multiple failed logons from one IP followed by a successful domain admin logon and RDP use; what should be investigated and how to harden?”
+
+Map to MITRE:
+
+“Sysmon EventID=1 Image=C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe CommandLine=powershell -enc SQBFAFgAI… Network to 198.51.100.23:443; Registry add HKCU\Software\Microsoft\Windows\CurrentVersion\Run value=Updater path=%APPDATA%\winup.exe”
+
+“Process: rundll32.exe C:\Users\Public\app.dll,Start; Parent: explorer.exe; Cmdline contains URLMon CheckSignature state and outbound to 203.0.113.50:80”
+
+“Security 4624 Type=3 from 10.0.5.23 to DC01 followed by powershell.exe invoking Invoke-ADEnum.ps1 on DC01”
+
+Suggest Queries (Log excerpt + choose KQL or SPL)
+
+Log excerpt: “Windows Security 4625 repeated for user jdoe from 203.0.113.77 against SRV-WEB01 within 2 minutes; then 4624 success for jdoe from same IP” (KQL)
+
+Log excerpt: “Sysmon EventID=3 to 185.199.111.153:443 with User-Agent=PowerShell/7.4; Parent=WINWORD.EXE spawning powershell.exe” (SPL)
+
+Log excerpt: “Process lsass.exe memory open by suspicious process with access 0x1FFFFF; Image=C:\Users\Public\procdump64.exe -ma lsass.exe” (KQL)

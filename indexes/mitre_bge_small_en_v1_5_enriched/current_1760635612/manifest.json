@@ -1,0 +1,20 @@
+{
+  "created_at": "2025-10-16T17:27:14.699367Z",
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "counts": {
+    "documents": 26995,
+    "index_vectors": 26995
+  },
+  "files": {
+    "index.faiss": {
+      "sha256": "d45429f6c203cb781225403cbfa555d31a048532a3831a7a75e834fbcc5c9163"
+    },
+    "index_to_docstore_id.json": {
+      "sha256": "f0135474e548c1007fe251fc9974a6ef4cb92dbfc8afa18a91591b04f47bf964"
+    },
+    "docs.jsonl": {
+      "sha256": "5fdf060c2cf4143b6ecb71268b607c0c2ca4ab500602d3440f430da53b6c9e79"
+    }
+  },
+  "version": 1
+}
