@@ -1,0 +1,20 @@
+{
+  "created_at": "2025-11-20T02:00:07.637861Z",
+  "embed_model": "BAAI/bge-m3",
+  "counts": {
+    "documents": 898,
+    "index_vectors": 898
+  },
+  "files": {
+    "index.faiss": {
+      "sha256": "c0d420b5754bbef4369b8065a9dfa10fb8bea1bebf1bb9e37056d114d1e71c5d"
+    },
+    "index_to_docstore_id.json": {
+      "sha256": "ec5f7ef618b9107b7a04eb0d532a728dc760e75c6adc668bf7684e2479939561"
+    },
+    "docs.jsonl": {
+      "sha256": "cafc4fae4f3db9eb635cc05eadc4a08af5938e061c0ff48dc5553ede544302aa"
+    }
+  },
+  "version": 3
+}
