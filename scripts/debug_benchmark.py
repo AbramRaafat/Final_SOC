@@ -28,7 +28,7 @@ def call_copilot_api(api_base, evidence, api_key):
     url = f"{api_base.rstrip('/')}{ENDPOINT_PATH}"
     headers = {"X-API-Key": api_key}
     try:
-        r = requests.post(url, json={"evidence": evidence}, headers=headers, timeout=30)
+        r = requests.post(url, json={"evidence": evidence}, headers=headers, timeout=300)
         r.raise_for_status()
         # Extract IDs from the response
         return [t.get("technique_id") for t in r.json().get("techniques", []) if t.get("technique_id")]

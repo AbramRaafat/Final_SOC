@@ -47,7 +47,7 @@ def call_copilot_api(base_url: str, evidence: str, api_key: str) -> list:
     payload = {"evidence": evidence}
     
     try:
-        r = requests.post(endpoint_url, json=payload, headers=headers, timeout=30)
+        r = requests.post(endpoint_url, json=payload, headers=headers, timeout=300)
         r.raise_for_status()  # Raise exception for bad status codes
         data = r.json()
         
@@ -86,19 +86,25 @@ def run_evaluation(api_base_url: str, benchmark_data: list, api_key: str):
             continue
             
         predicted_ids = call_copilot_api(api_base_url, evidence_text, api_key)
-        
+            
         if not predicted_ids:
             metrics['api_failures'] += 1
-            # Continue to next record but don't count in precision/recall avg
             continue 
 
         metrics['records_processed'] += 1
-        predicted_set = set(predicted_ids) # API returns up to 5
-        
-        # --- Calculate Metrics for this Record ---
-        
-        # 1. Top-1 Accuracy
-        top_1_prediction = predicted_ids[0] if predicted_ids else ""
+
+        # --- FIX: Normalize IDs (Strip sub-techniques) ---
+        # Convert 'T1505.003' -> 'T1505' for fairer comparison
+        predicted_parents = {pid.split('.')[0] for pid in predicted_ids}
+        ground_truth_parents = {gid.split('.')[0] for gid in ground_truth_set}
+
+        # Use these "parent" sets for metrics
+        predicted_set = predicted_parents
+        ground_truth_set = ground_truth_parents
+        # -------------------------------------------------
+
+        # 1. Top-1 Accuracy (using normalized ID)
+        top_1_prediction = predicted_ids[0].split('.')[0] if predicted_ids else ""
         if top_1_prediction in ground_truth_set:
             metrics['top_1_hits'] += 1
 

@@ -24,6 +24,7 @@ sentence-transformers==5.1.1
 transformers==4.56.2
 torch==2.8.0
 faiss-cpu
+rank_bm25
 tqdm
 
 # Data wrangling used in notebooks / pipelines
